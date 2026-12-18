@@ -1,0 +1,153 @@
+.item-list {
+  display: grid;
+  gap: 5px;
+}
+
+.item-row strong {
+  overflow: hidden;
+  color: #d8d7e0;
+  font-size: 9px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item-row > div > span {
+  color: #818390;
+  font-size: 8px;
+}
+
+.item-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 35px;
+}
+
+.item-build-list {
+  display: grid;
+  gap: 8px;
+}
+
+.item-build-group {
+  display: grid;
+  gap: 5px;
+  padding: 7px;
+  border: 1px solid #30313b;
+  border-radius: 6px;
+  background: #1b1c23;
+}
+
+.item-build-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.item-build-heading strong {
+  overflow: hidden;
+  color: #dedde5;
+  font-size: 9px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item-build-heading span {
+  flex: 0 0 auto;
+  color: #8d8f9c;
+  font-size: 8px;
+}
+
+.item-build-group .item-list {
+  gap: 3px;
+}
+
+.item-build-group .item-row {
+  min-height: 31px;
+}
+
+.item-icon {
+  position: relative;
+  width: 25px;
+  height: 25px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #7d603c;
+  border-radius: 6px;
+  color: #f0c77e;
+  background: linear-gradient(145deg, #57402c, #322b26);
+  font-size: 12px;
+}
+
+.item-icon img {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+  object-fit: cover;
+}
+
+.item-fallback {
+  line-height: 1;
+}
+
+.item-2 {
+  border-color: #63547e;
+  color: #ccb7ff;
+  background: linear-gradient(145deg, #493d60, #302a3c);
+}
+
+.item-3 {
+  border-color: #4d6971;
+  color: #a9d8dd;
+  background: linear-gradient(145deg, #36525b, #29353b);
+}
+
+.item-row > div {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.item-priority {
+  margin-left: auto;
+  color: #777987;
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+}
+
+.build-status {
+  margin: 4px 0;
+  color: #8f91a0;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.build-status.is-error {
+  color: #e59595;
+}
+
+@media (min-width: 1600px) {
+
+  .item-row > div > span, .item-build-heading span, .build-status {
+    font-size: 11px;
+  }
+
+  .item-row strong, .item-build-heading strong {
+    font-size: 12px;
+  }
+
+  .item-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .item-row {
+    min-height: 42px;
+  }
+}

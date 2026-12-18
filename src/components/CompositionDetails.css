@@ -1,0 +1,344 @@
+.detail-panel {
+  min-width: 0;
+  border: 1px solid #7968b3;
+  border-radius: 10px;
+  background: linear-gradient(105deg, #252333, #1d1d27 58%);
+}
+
+.detail-emblem {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  color: #e9deff;
+  background: linear-gradient(145deg, #4b3b70, #28243a);
+}
+
+.detail-panel {
+  padding: 20px 19px 17px;
+}
+
+.detail-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #a6a7b2;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.detail-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+}
+
+.copy-team-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 7px;
+  border: 1px solid #554b70;
+  border-radius: 5px;
+  color: #d7c9ff;
+  background: #292536;
+  font-size: 8px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 120ms ease,
+    background-color 120ms ease;
+}
+
+.back-to-compositions {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 8px;
+  border: 1px solid #3b3c48;
+  border-radius: 5px;
+  color: #b7b8c5;
+  background: #20212a;
+  font: inherit;
+  font-size: 9px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.back-to-compositions:hover {
+  border-color: #685a8d;
+  color: #e0d7ff;
+}
+
+.copy-team-button:hover:not(:disabled) {
+  border-color: #9c83d5;
+  background: #383049;
+}
+
+.copy-team-button:focus-visible {
+  outline: 2px solid #b99aff;
+  outline-offset: 2px;
+}
+
+.copy-team-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.live-pill {
+  padding: 3px 6px;
+  border: 1px solid #31654f;
+  border-radius: 4px;
+  color: #7de0b5;
+  background: #21382f;
+  font-size: 8px;
+  letter-spacing: 0.09em;
+}
+
+.detail-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.detail-emblem {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #574c75;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+.detail-title h2 {
+  margin: 0 0 4px;
+  color: #f0eff5;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.detail-title > div:last-child > span {
+  display: block;
+  color: #8f91a0;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.sample-size {
+  margin: 7px 0 0;
+  color: #747684;
+  font-size: 8px;
+  text-align: center;
+}
+
+.detail-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 11px 0;
+  border-top: 1px solid #2d2e38;
+  border-bottom: 1px solid #2d2e38;
+}
+
+.detail-stats > div {
+  display: grid;
+  gap: 5px;
+  text-align: center;
+}
+
+.detail-stats > div + div {
+  border-left: 1px solid #30313b;
+}
+
+.detail-stats span {
+  color: #858795;
+  font-size: 8px;
+}
+
+.detail-stats strong {
+  color: #e6e5ed;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.detail-stats strong.positive {
+  color: #69d7a5;
+}
+
+.detail-divider {
+  height: 1px;
+  margin: 14px 0;
+  background: #2c2d37;
+}
+
+.detail-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 9px;
+}
+
+.detail-section-heading h3 {
+  margin: 0;
+  color: #dedde5;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.detail-section-heading > span {
+  color: #7d7f8e;
+  font-size: 8px;
+}
+
+.tip-card {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 10px;
+  border: 1px solid #393244;
+  border-radius: 7px;
+  color: #bca8ff;
+  background: #201d29;
+  font-size: 11px;
+}
+
+.tip-card > span {
+  flex: 0 0 auto;
+}
+
+.tip-card p {
+  margin: 0;
+  color: #a4a1b0;
+  font-size: 8px;
+  line-height: 1.55;
+}
+
+.tip-card strong {
+  display: block;
+  margin-bottom: 3px;
+  color: #cbbbff;
+  font-size: 9px;
+}
+
+.detail-disclaimer {
+  margin: 9px 0 0;
+  color: #747684;
+  font-size: 8px;
+  text-align: center;
+}
+
+.empty-detail {
+  min-height: 260px;
+  display: grid;
+  place-items: center;
+  color: #898b99;
+  font-size: 10px;
+}
+
+@media (min-width: 901px) {
+  .detail-panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+  }
+
+  .detail-topline, .detail-title, .detail-stats, .tip-card, .detail-disclaimer {
+    grid-column: 1 / -1;
+  }
+
+  .detail-panel > .detail-divider {
+    display: none;
+  }
+
+  .detail-roster-section {
+    grid-column: 1;
+  }
+
+  .detail-augment-section {
+    grid-column: 1 / -1;
+  }
+
+  .detail-item-section {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1600px) {
+
+  .detail-panel {
+    display: grid;
+    grid-template-columns: minmax(250px, 0.85fr) minmax(360px, 1.2fr) minmax(290px, 1fr);
+    column-gap: 26px;
+    padding: 25px 26px 22px;
+  }
+
+  .detail-topline, .detail-title, .detail-stats, .tip-card, .detail-disclaimer {
+    grid-column: 1 / -1;
+  }
+
+  .detail-panel > .detail-divider {
+    display: none;
+  }
+
+  .detail-item-section {
+    grid-column: 3;
+  }
+
+  .detail-topline, .detail-section-heading h3 {
+    font-size: 13px;
+  }
+
+  .copy-team-button, .back-to-compositions, .detail-section-heading > span, .detail-stats span, .detail-disclaimer {
+    font-size: 11px;
+  }
+
+  .detail-title h2 {
+    font-size: 17px;
+  }
+
+  .detail-title > div:last-child > span, .tip-card p {
+    font-size: 12px;
+  }
+
+  .detail-stats strong {
+    font-size: 18px;
+  }
+
+  .tip-card strong {
+    font-size: 12px;
+  }
+
+  .detail-panel .detail-divider-before-roster, .detail-panel .detail-divider-before-items {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+
+  .detail-panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 22px;
+  }
+
+  .detail-topline, .detail-title, .detail-stats, .detail-panel > .detail-divider:last-of-type, .tip-card, .detail-disclaimer {
+    grid-column: 1 / -1;
+  }
+
+  .detail-divider-before-roster, .detail-divider-before-items {
+    display: none;
+  }
+}
+
+@media (max-width: 620px) {
+
+  .detail-panel {
+    display: block;
+  }
+
+  .detail-divider-before-roster, .detail-divider-before-items {
+    display: block;
+  }
+}

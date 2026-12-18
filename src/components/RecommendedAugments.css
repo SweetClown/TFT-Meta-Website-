@@ -1,0 +1,133 @@
+.augment-color-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+.augment-color-group {
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #30313d;
+  border-radius: 10px;
+  background: #1b1c25;
+}
+
+.augment-color-group h4 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 5px;
+  color: #d7d6df;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.augment-color-group h4::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--augment-color);
+  content: '';
+}
+
+.augment-color-silver {
+  --augment-color: #c6d0df;
+}
+
+.augment-color-gold {
+  --augment-color: #f0c35a;
+}
+
+.augment-color-prismatic {
+  --augment-color: #c399ff;
+}
+
+.augment-recommendation-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.augment-recommendation {
+  display: grid;
+  grid-template-columns: 19px 36px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-top: 1px solid #2b2c36;
+}
+
+.augment-order {
+  color: #858796;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.augment-icon {
+  width: 36px;
+  height: 36px;
+  border: 1px solid color-mix(in srgb, var(--augment-color) 45%, transparent);
+  border-radius: 7px;
+  object-fit: cover;
+  background: #24252f;
+}
+
+.augment-copy {
+  min-width: 0;
+}
+
+.augment-title-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.augment-title-line strong {
+  overflow: hidden;
+  color: #e0dfe7;
+  font-size: 11px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.augment-rank {
+  flex: 0 0 auto;
+  min-width: 19px;
+  padding: 1px 4px;
+  border-radius: 4px;
+  color: #191a21;
+  background: #d6bd75;
+  font-size: 9px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.augment-rank-a {
+  background: #9da9c0;
+}
+
+.augment-rank-b {
+  color: #d0cfda;
+  background: #41424f;
+}
+
+.augment-copy p, .augment-empty {
+  margin: 3px 0 0;
+  color: #9395a3;
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.augment-copy p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.augment-empty {
+  padding: 9px 0 3px;
+}

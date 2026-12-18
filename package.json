@@ -1,0 +1,28 @@
+{
+  "name": "tft",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"npm:dev:api\" \"vite\"",
+    "dev:api": "node server/index.js",
+    "build": "vite build",
+    "build:production": "node --env-file=.env_production -e \"if (process.env.NODE_ENV !== 'production') throw new Error('NODE_ENV must be production for build:production'); import('vite').then(({ build }) => build())\"",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "start": "node server/index.js",
+    "start:production": "node --env-file=.env_production server/startProduction.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hot-toast": "^2.6.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "oxlint": "^1.97.0",
+    "vite": "^8.4.3"
+  }
+}

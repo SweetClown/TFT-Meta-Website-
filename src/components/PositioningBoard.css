@@ -1,0 +1,79 @@
+.formation-section {
+  min-width: 0;
+}
+
+.formation-grid {
+  width: min(100%, 520px);
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px 2px;
+  margin: 0 auto;
+  padding: 0 6.5%;
+  box-sizing: border-box;
+}
+
+.formation-cell {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 0.866 / 1;
+  overflow: hidden;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: #373944;
+}
+
+.formation-cell:nth-child(n + 8):nth-child(-n + 14), .formation-cell:nth-child(n + 22):nth-child(-n + 28) {
+  transform: translateX(50%);
+}
+
+.formation-cell-surface {
+  position: absolute;
+  inset: 1px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  clip-path: inherit;
+  background: #1d1e27;
+}
+
+.formation-cell.is-occupied .formation-cell-surface {
+  background: #282632;
+}
+
+.formation-unpositioned {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  color: #8e909e;
+  font-size: 10px;
+}
+
+.formation-source-note {
+  margin: 8px 0 0;
+  color: #777987;
+  font-size: 9px;
+  text-align: center;
+}
+
+.formation-unpositioned-unit {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #c1c0cc;
+}
+
+.formation-unpositioned-unit .champion-portrait {
+  width: 20px;
+  height: 20px;
+  border-width: 1px;
+  border-radius: 4px;
+  font-size: 8px;
+}
+
+@media (min-width: 901px) {
+
+  .formation-section {
+    grid-column: 2;
+  }
+}
