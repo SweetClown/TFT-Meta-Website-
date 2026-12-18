@@ -2,8 +2,6 @@
 
 以 React、Vite 和 JavaScript 建立的 TFT 陣容推薦網站。陣容清單與統計以 OP.GG 官方陣容列表為主；後端另透過 OP.GG MCP 取得物品目錄和英雄出裝資料，清洗後提供給前端。
 
-> 上線或執行自動資料取得前，請先確認已取得 OP.GG 的適用授權。[OP.GG 使用條款](https://op.gg/lol/policies/agreement)限制網頁爬取與自動收集；非商業用途不代表自動獲得授權。[Riot TFT 政策](https://developer.riotgames.com/docs/tft)另要求面向玩家的產品註冊。
-
 ## 開始使用
 
 ```powershell
