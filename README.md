@@ -1,4 +1,4 @@
-# SweetClown TFT 數據實驗室
+# SweetClown TFT 
 
 以 React、Vite 和 JavaScript 建立的 TFT 陣容推薦網站。陣容清單與統計以 OP.GG 官方陣容列表為主；後端另透過 OP.GG MCP 取得物品目錄和英雄出裝資料，清洗後提供給前端。
 
@@ -10,21 +10,14 @@ Copy-Item .env.example .env
 npm run dev
 ```
 
-需要 Node.js 20.19+（20.x）或 22.12+。開發模式會同時啟動 Vite 網站和 Node API。預設網址為 `http://localhost:5173`，API 綁定本機 `127.0.0.1:3001`。
+需要 Node.js 20.19+（20.x）或 22.12+。開發模式會同時啟動 Vite 網站和 Node API。
 
 ## 環境設定
-
-將 `.env.example` 複製為專案根目錄的 `.env`，作為本機開發設定。正式環境可將 `.env_production.example` 複製為 `.env_production`，並依註解調整；亦可由部署平台提供環境變數。兩個設定檔均已加入 `.gitignore`，範例檔可以提交，但不可放入密鑰。
-
-本機後端會讀取 `.env`；`build:production` 和 `start:production` 則透過 Node 載入 `.env_production`，因此執行時必須有該檔案。若部署平台只提供環境變數而不提供檔案，請在平台設定 `NODE_ENV=production` 和所需變數，使用 `npm run build` 及 `npm start`。系統環境變數優先；若它將 `NODE_ENV` 覆寫為非 `production`，正式建置或啟動會報錯。正式模式的後端不會讀取本機 `.env`，也不會自動載入 `.env.local` 或其他模式專用檔案。Vite 仍會依其規則讀取 `.env` 系列檔案，因此正式建置時應在 `.env_production` 或部署平台明確設定所需的 `VITE_` 變數。修改設定後請重啟服務；修改前端設定後需重新建置。
-
 - `NODE_ENV`、`HOST`、`PORT`：執行環境及後端監聽位址。預設開發模式綁定 `127.0.0.1`，正式模式綁定 `0.0.0.0`；部署時請透過平台設定 `NODE_ENV=production` 和適當的監聽位址。
 - Vite 預設將 `/api` 代理至 `127.0.0.1` 的 `PORT`；後端使用其他可連線位址時，可用 `API_PROXY_TARGET` 指定完整網址。
 - `ENABLE_MCP_DEBUG` 和 `VITE_ENABLE_MCP_DEBUG`：本機除錯開關。正式環境不要啟用；前端 `VITE_` 變數會公開給瀏覽器，不能存放密鑰。
 - `API_RATE_LIMIT`、`API_RATE_WINDOW_MS`、`API_RATE_CLIENT_LIMIT`、`API_CONCURRENCY_LIMIT`：調整單一程序的 API 限流及並發上限。
 - `CACHE_*_TTL_MS`：調整各類快取時間，單位為毫秒。完整名稱及預設值見範例檔。
-
-限流數值和快取時間必須是 1 至 2147483647 的整數；設定無效時程式會報錯，不會默默停用保護。`PORT` 在後端允許 0 至 65535（0 供測試使用），Vite 代理需要 1 至 65535。
 
 ## 專案結構
 
@@ -36,20 +29,6 @@ npm run dev
 - `server/services/`：陣容、英雄、OP.GG 資料解析與正規化。
 - `server/cache.js`、`server/upstream.js`、`server/apiSecurity.js`：快取、上游連線及限流。
 - `server/config.js`、`server/staticFiles.js`：共用設定與靜態檔案。
-
-本機測試存放於 `tests/`，不提交至 Git；如本機有該資料夾，可執行不連線 OP.GG 的模擬測試：
-
-```powershell
-node --test tests\env.test.js tests\augmentAction.test.js tests\index.test.js
-```
-
-正式建置與啟動（首次使用時先建立設定檔；勿覆蓋已有設定）：
-
-```powershell
-Copy-Item .env_production.example .env_production
-npm run build:production
-npm run start:production
-```
 
 ## OP.GG MCP
 
@@ -70,13 +49,6 @@ npm run start:production
 - 預設陣容資料與 OP.GG 官方陣容列表快取 5 分鐘、官方棋盤站位、海克斯推薦與物品目錄快取 1 小時、英雄出裝結果快取 15 分鐘；可透過環境變數調整。MCP 連線或回應錯誤會回傳 API 錯誤，不會以示範資料代替。
 - 瀏覽器 Console 的 `[api]` 顯示網站 API 請求及耗時；後端終端機的 `[api]`、`[opgg:http]`、`[opgg:mcp]` 分別記錄網站 API、OP.GG HTTP 請求與 MCP 工具呼叫的狀態及耗時。HTTP 上游耗時包括排隊及接收回應內容；快取命中不會產生上游呼叫日誌。這些日誌不包含回應內容，手動啟用的 MCP 原始 JSON 除外。
 
-## 上線安全
-
-- 預設每個直接連線 IP 每分鐘最多 120 次 API 請求；單個伺服器程序最多同時處理 100 個 API 請求。可透過環境變數調整；超限會回傳 `429` 或 `503` 及 `Retry-After`。
-- 單個程序最多同時發送 8 個上游請求，最多排隊 24 個，排隊超過 10 秒會失敗；上游錯誤會短暫冷卻 3 秒再允許重試。這些限制與快取不跨程序共享。
-- 不信任使用者自行提供的 `X-Forwarded-For`。若經反向代理，後端會看到代理的 IP，因此必須在可信的代理或 CDN 上按真實客戶端 IP 設定限流、保護來源伺服器，並在代理封鎖 `/api/debug/`。後端自身的每 IP 額度也會由該代理後的使用者共享。
-- 對外提供 HTTPS，設定 `NODE_ENV=production`，並以監控觀察 `429`、`503`、上游錯誤及流量；多程序部署仍需由代理或共用限流服務實施全局限制。
-
 ## API
 
 - `GET /api/tft/meta`：版本、更新時間、強勢陣容、樣本統計及陣容代碼，不等待站位與海克斯資料。
@@ -86,4 +58,4 @@ npm run start:production
 - `GET /api/health`：本機 API 狀態。
 - `GET /api/debug/tft/meta-decks`：預設及正式模式回傳 404；僅明確啟用的開發模式提供原始 MCP 陣容 JSON。
 
-`.mcp.json` 是工作區 MCP 設定；若 Copilot 尚未顯示 OP.GG 工具，請在 VS Code 的 Chat → Open Customizations → MCP Servers 確認伺服器狀態並重新載入工作區。
+`.mcp.json` 是工作區 MCP 設定;
